@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>سواقي — تأكيد الوصول</title>
+<meta name="theme-color" content="#0B62FE">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#F2F3F7;color:#0E1B2E;font-family:-apple-system,'Segoe UI',Tahoma,'Noto Sans',sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 12px 40px rgba(14,27,46,.08);text-align:center}
+  .logo{width:56px;height:56px;border-radius:16px;background:#0B62FE;color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-weight:800;font-size:26px}
+  h1{font-size:22px;margin:0 0 6px}
+  .muted{color:#5A6577;font-size:15px;line-height:1.6;margin:0}
+  .trip{background:#F2F3F7;border-radius:16px;padding:14px;margin:18px 0;text-align:start;font-size:17px;line-height:1.7}
+  .trip b{display:block;font-size:13px;color:#5A6577;font-weight:600}
+  button{width:100%;min-height:64px;border:0;border-radius:18px;background:#16A34A;color:#fff;font-size:22px;font-weight:800;cursor:pointer}
+  button:disabled{opacity:.6}
+  .ok{font-size:64px;line-height:1;margin:6px 0 10px}
+  .err{color:#B42318}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="logo">س</div>
+  <p class="muted" id="loading">…</p>
+</div>
+<script>
+(function () {
+  var URL_ = 'https://anclujlajcxwwrewouny.supabase.co', KEY = 'sb_publishable_69ueqSZ7stTxZYcrm3tB9w_hljyuiuZ';
+  var q = new URLSearchParams(location.search);
+  var token = q.get('t') || '';
+  var L = {
+    ar: { dir: 'rtl', title: 'تأكيد الوصول', from: 'من', to: 'إلى', who: 'الراكب', btn: 'وصلت ✅', done: 'تم ✅', doneSub: 'وصلت رسالة «وصل بسلامة» للعائلة. شكراً!', already: 'هذا المشوار مؤكَّد من قبل ✅', notToday: 'هذا المشوار ليس اليوم.', bad: 'الرابط غير صحيح أو انتهى.', net: 'تعذّر الاتصال — حاول مرة ثانية.' },
+    en: { dir: 'ltr', title: 'Confirm arrival', from: 'From', to: 'To', who: 'Passenger', btn: 'Arrived ✅', done: 'Done ✅', doneSub: 'The family got the “arrived safely” message. Thank you!', already: 'This trip is already confirmed ✅', notToday: 'This trip is not today.', bad: 'This link is not valid or has expired.', net: 'Could not connect — please try again.' },
+    ur: { dir: 'rtl', title: 'پہنچنے کی تصدیق', from: 'سے', to: 'تک', who: 'سواری', btn: 'پہنچ گیا ✅', done: 'ہو گیا ✅', doneSub: 'گھر والوں کو «بخیریت پہنچ گئے» کا پیغام مل گیا۔ شکریہ!', already: 'یہ سواری پہلے ہی تصدیق شدہ ہے ✅', notToday: 'یہ سواری آج کی نہیں ہے۔', bad: 'یہ لنک درست نہیں یا ختم ہو گیا ہے۔', net: 'رابطہ نہیں ہو سکا — دوبارہ کوشش کریں۔' },
+    hi: { dir: 'ltr', title: 'पहुँचने की पुष्टि', from: 'से', to: 'तक', who: 'सवारी', btn: 'पहुँच गया ✅', done: 'हो गया ✅', doneSub: 'परिवार को «सुरक्षित पहुँचे» संदेश मिल गया। धन्यवाद!', already: 'यह सवारी पहले ही पुष्टि हो चुकी है ✅', notToday: 'यह सवारी आज की नहीं है।', bad: 'यह लिंक सही नहीं है या समाप्त हो गया है।', net: 'कनेक्ट नहीं हो सका — फिर से कोशिश करें।' },
+    bn: { dir: 'ltr', title: 'পৌঁছানোর নিশ্চিতকরণ', from: 'থেকে', to: 'পর্যন্ত', who: 'যাত্রী', btn: 'পৌঁছেছি ✅', done: 'হয়ে গেছে ✅', doneSub: 'পরিবার «নিরাপদে পৌঁছেছে» বার্তা পেয়েছে। ধন্যবাদ!', already: 'এই রাইড আগেই নিশ্চিত হয়েছে ✅', notToday: 'এই রাইড আজকের নয়।', bad: 'লিংকটি সঠিক নয় বা মেয়াদ শেষ।', net: 'সংযোগ হয়নি — আবার চেষ্টা করুন।' }
+  };
+  var t = L[q.get('l')] || L.ar;
+  document.documentElement.dir = t.dir;
+  document.title = 'سواقي — ' + t.title;
+  var card = document.getElementById('card');
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rpc(fn) {
+    return fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function show(html) { card.innerHTML = '<div class="logo">س</div>' + html; }
+  function result(code) {
+    if (code === 'ok') show('<div class="ok">✅</div><h1>' + t.done + '</h1><p class="muted">' + t.doneSub + '</p>');
+    else if (code === 'already') show('<h1>' + t.already + '</h1>');
+    else if (code === 'not-today') show('<h1>' + t.notToday + '</h1>');
+    else show('<h1 class="err">' + t.bad + '</h1>');
+  }
+  if (!/^[0-9a-f-]{36}$/i.test(token)) return result('bad');
+  rpc('driver_trip').then(function (trip) {
+    if (!trip) return result('bad');
+    if (trip.status === 'completed') return result('already');
+    var when = trip.at ? new Date(trip.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    show('<h1>' + t.title + '</h1>' +
+      '<div class="trip">' + (trip.passenger ? '<b>' + t.who + '</b>' + esc(trip.passenger) + (when ? ' · ' + esc(when) : '') + '<br>' : '') +
+      '<b>' + t.from + '</b>' + esc(trip.pickup) + '<br><b>' + t.to + '</b>' + esc(trip.drop) + '</div>' +
+      '<button id="go">' + t.btn + '</button>');
+    document.getElementById('go').onclick = function () {
+      this.disabled = true;
+      rpc('driver_confirm').then(result).catch(function () { show('<h1 class="err">' + t.net + '</h1>'); });
+    };
+  }).catch(function () { show('<h1 class="err">' + t.net + '</h1>'); });
+})();
+</script>
+</body>
+</html>
