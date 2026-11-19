@@ -1,0 +1,89 @@
+// Driver pages (no app, no login): ?t=<trip token> → "picked up" / "arrived"; ?d=<driver token> → end-of-day odometer.
+// https://anclujlajcxwwrewouny.supabase.co / sb_publishable_69ueqSZ7stTxZYcrm3tB9w_hljyuiuZ (public publishable key) are filled in by scripts/deploy-web.mjs.
+(function () {
+  var URL_ = 'https://anclujlajcxwwrewouny.supabase.co', KEY = 'sb_publishable_69ueqSZ7stTxZYcrm3tB9w_hljyuiuZ';
+  var q = new URLSearchParams(location.search);
+  var token = q.get('t') || '', dtoken = q.get('d') || '';
+  var L = {
+    ar: { dir: 'rtl', title: 'المشوار', from: 'من', to: 'إلى', pick: 'استلمت الراكب', picked: 'تم ✓ — الراكب معك. اضغط «وصلت» عند الوصول.', btn: 'وصلت ✓', done: 'تم ✓', doneSub: 'وصلت رسالة «وصل بسلامة» للعائلة. شكراً!', already: 'هذا المشوار مؤكَّد من قبل ✓', notToday: 'هذا المشوار ليس اليوم.', bad: 'الرابط غير صحيح أو انتهى.', net: 'تعذّر الاتصال — حاول مرة ثانية.',
+      odoTitle: 'قراءة عداد السيارة', odoHint: 'اكتب الرقم الظاهر في عداد الكيلومترات الآن.', odoLast: 'آخر قراءة', odoBtn: 'إرسال', odoDone: 'تم إرسال القراءة ✓ شكراً!', odoLow: 'الرقم أقل من آخر قراءة — تأكد منه.', odoHigh: 'الرقم كبير جداً — تأكد منه.', odoSoon: 'تم إرسال قراءة قبل قليل. أرسلها آخر اليوم.' },
+    en: { dir: 'ltr', title: 'Trip', from: 'From', to: 'To', pick: 'Passenger picked up', picked: 'Done ✓ — passenger on board. Tap “Arrived” on arrival.', btn: 'Arrived ✓', done: 'Done ✓', doneSub: 'The family got the “arrived safely” message. Thank you!', already: 'This trip is already confirmed ✓', notToday: 'This trip is not today.', bad: 'This link is not valid or has expired.', net: 'Could not connect — please try again.',
+      odoTitle: 'Car odometer', odoHint: 'Type the number shown on the odometer now.', odoLast: 'Last reading', odoBtn: 'Send', odoDone: 'Reading sent ✓ Thank you!', odoLow: 'Lower than the last reading — please check.', odoHigh: 'That number is too high — please check.', odoSoon: 'A reading was sent a moment ago. Send it at the end of the day.' },
+    ur: { dir: 'rtl', title: 'سواری', from: 'سے', to: 'تک', pick: 'سواری بٹھا لی', picked: 'ہو گیا ✓ — سواری ساتھ ہے۔ پہنچ کر «پہنچ گیا» دبائیں۔', btn: 'پہنچ گیا ✓', done: 'ہو گیا ✓', doneSub: 'گھر والوں کو «بخیریت پہنچ گئے» کا پیغام مل گیا۔ شکریہ!', already: 'یہ سواری پہلے ہی تصدیق شدہ ہے ✓', notToday: 'یہ سواری آج کی نہیں ہے۔', bad: 'یہ لنک درست نہیں یا ختم ہو گیا ہے۔', net: 'رابطہ نہیں ہو سکا — دوبارہ کوشش کریں۔',
+      odoTitle: 'گاڑی کا میٹر', odoHint: 'میٹر پر اس وقت جو نمبر ہے وہ لکھیں۔', odoLast: 'آخری ریڈنگ', odoBtn: 'بھیجیں', odoDone: 'ریڈنگ بھیج دی ✓ شکریہ!', odoLow: 'نمبر پچھلی ریڈنگ سے کم ہے — چیک کریں۔', odoHigh: 'نمبر بہت زیادہ ہے — چیک کریں۔', odoSoon: 'ابھی ریڈنگ بھیجی گئی ہے۔ دن کے آخر میں بھیجیں۔' },
+    hi: { dir: 'ltr', title: 'सवारी', from: 'से', to: 'तक', pick: 'सवारी बैठा ली', picked: 'हो गया ✓ — सवारी साथ है। पहुँचकर «पहुँच गया» दबाएँ।', btn: 'पहुँच गया ✓', done: 'हो गया ✓', doneSub: 'परिवार को «सुरक्षित पहुँचे» संदेश मिल गया। धन्यवाद!', already: 'यह सवारी पहले ही पुष्टि हो चुकी है ✓', notToday: 'यह सवारी आज की नहीं है।', bad: 'यह लिंक सही नहीं है या समाप्त हो गया है।', net: 'कनेक्ट नहीं हो सका — फिर से कोशिश करें।',
+      odoTitle: 'गाड़ी का मीटर', odoHint: 'मीटर पर अभी जो नंबर है वह लिखें।', odoLast: 'पिछली रीडिंग', odoBtn: 'भेजें', odoDone: 'रीडिंग भेज दी ✓ धन्यवाद!', odoLow: 'नंबर पिछली रीडिंग से कम है — जाँच लें।', odoHigh: 'नंबर बहुत ज़्यादा है — जाँच लें।', odoSoon: 'अभी रीडिंग भेजी गई है। दिन के अंत में भेजें।' },
+    bn: { dir: 'ltr', title: 'রাইড', from: 'থেকে', to: 'পর্যন্ত', pick: 'যাত্রী তুলেছি', picked: 'হয়ে গেছে ✓ — যাত্রী সাথে আছে। পৌঁছে «পৌঁছেছি» চাপুন।', btn: 'পৌঁছেছি ✓', done: 'হয়ে গেছে ✓', doneSub: 'পরিবার «নিরাপদে পৌঁছেছে» বার্তা পেয়েছে। ধন্যবাদ!', already: 'এই রাইড আগেই নিশ্চিত হয়েছে ✓', notToday: 'এই রাইড আজকের নয়।', bad: 'লিংকটি সঠিক নয় বা মেয়াদ শেষ।', net: 'সংযোগ হয়নি — আবার চেষ্টা করুন।',
+      odoTitle: 'গাড়ির মিটার', odoHint: 'মিটারে এখন যে নম্বর আছে তা লিখুন।', odoLast: 'শেষ রিডিং', odoBtn: 'পাঠান', odoDone: 'রিডিং পাঠানো হয়েছে ✓ ধন্যবাদ!', odoLow: 'নম্বরটি শেষ রিডিংয়ের চেয়ে কম — যাচাই করুন।', odoHigh: 'নম্বরটি অনেক বেশি — যাচাই করুন।', odoSoon: 'এইমাত্র রিডিং পাঠানো হয়েছে। দিনের শেষে পাঠান।' }
+  };
+  var t = L[q.get('l')] || L.ar;
+  document.documentElement.dir = t.dir;
+  var card = document.getElementById('card');
+  var UUID = /^[0-9a-f-]{36}$/i;
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rpc(fn, body) {
+    return fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function show(html) { card.innerHTML = '<div class="logo">س</div>' + html; }
+  function fail() { show('<h1 class="err">' + t.net + '</h1>'); }
+  function result(code) {
+    if (code === 'ok') show('<div class="ok">✓</div><h1>' + t.done + '</h1><p class="muted">' + t.doneSub + '</p>');
+    else if (code === 'already') show('<h1>' + t.already + '</h1>');
+    else if (code === 'not-today') show('<h1>' + t.notToday + '</h1>');
+    else show('<h1 class="err">' + t.bad + '</h1>');
+  }
+
+  // End-of-day odometer (?d=)
+  if (dtoken) {
+    if (!UUID.test(dtoken)) return result('bad');
+    document.title = 'سواقي — ' + t.odoTitle;
+    rpc('driver_day', { p_token: dtoken }).then(function (d) {
+      if (!d) return result('bad');
+      show('<h1>' + t.odoTitle + '</h1><p class="muted">' + t.odoHint + '</p>' +
+        (d.last_km ? '<div class="trip"><b>' + t.odoLast + '</b>' + esc(Number(d.last_km).toLocaleString('en-US')) + ' km</div>' : '<div style="height:16px"></div>') +
+        '<input id="km" inputmode="numeric" placeholder="42850" style="width:100%;height:60px;border-radius:16px;border:2px solid #E6E0D5;font-size:28px;font-weight:800;text-align:center;margin-bottom:10px;direction:ltr">' +
+        '<p class="muted err" id="msg" style="min-height:22px;margin-bottom:8px"></p><button id="go" style="background:#0B62FE">' + t.odoBtn + '</button>');
+      document.getElementById('go').onclick = function () {
+        var raw = (document.getElementById('km').value || '')
+          .replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); })
+          .replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); })
+          .replace(/[^0-9]/g, '');
+        if (!raw) return;
+        var b = this; b.disabled = true;
+        rpc('driver_odometer', { p_token: dtoken, p_km: Number(raw) }).then(function (r) {
+          if (r === 'ok') return show('<div class="ok">✓</div><h1>' + t.odoDone + '</h1>');
+          b.disabled = false;
+          document.getElementById('msg').textContent = r === 'too-low' ? t.odoLow : r === 'too-high' ? t.odoHigh : r === 'too-soon' ? t.odoSoon : t.bad;
+        }).catch(function () { b.disabled = false; document.getElementById('msg').textContent = t.net; });
+      };
+    }).catch(fail);
+    return;
+  }
+
+  // One trip (?t=): "picked up", then "arrived"
+  if (!UUID.test(token)) return result('bad');
+  document.title = 'سواقي — ' + t.title;
+  rpc('driver_trip', { p_token: token }).then(function (trip) {
+    if (!trip) return result('bad');
+    if (trip.status === 'completed') return result('already');
+    var when = trip.at ? new Date(trip.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    var picked = Number(trip.step || 0) >= 2;
+    show('<h1>' + t.title + (trip.passenger ? ' · ' + esc(trip.passenger) : '') + (when ? ' · ' + esc(when) : '') + '</h1>' +
+      '<div class="trip"><b>' + t.from + '</b>' + esc(trip.pickup) + '<br><b>' + t.to + '</b>' + esc(trip.drop) + '</div>' +
+      (picked ? '<p class="muted" style="margin-bottom:12px">' + t.picked + '</p>' : '<button id="pick" style="background:#0B62FE;margin-bottom:12px">' + t.pick + '</button>') +
+      '<button id="go">' + t.btn + '</button>');
+    var pb = document.getElementById('pick');
+    if (pb) pb.onclick = function () {
+      pb.disabled = true;
+      rpc('driver_pickup', { p_token: token }).then(function (r) {
+        if (r !== 'ok') return result(r);
+        pb.outerHTML = '<p class="muted" style="margin-bottom:12px">' + t.picked + '</p>';
+      }).catch(fail);
+    };
+    document.getElementById('go').onclick = function () {
+      this.disabled = true;
+      rpc('driver_confirm', { p_token: token }).then(result).catch(fail);
+    };
+  }).catch(fail);
+})();
