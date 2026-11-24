@@ -3,7 +3,7 @@
 (function () {
   var URL_ = 'https://anclujlajcxwwrewouny.supabase.co', KEY = 'sb_publishable_69ueqSZ7stTxZYcrm3tB9w_hljyuiuZ';
   var q = new URLSearchParams(location.search);
-  var token = q.get('t') || '', dtoken = q.get('d') || '';
+  var token = q.get('t') || '', dtoken = q.get('d') || '', ftoken = q.get('f') || '';
   var L = {
     ar: { dir: 'rtl', title: 'المشوار', from: 'من', to: 'إلى', pick: 'استلمت الراكب', picked: 'تم ✓ — الراكب معك. اضغط «وصلت» عند الوصول.', btn: 'وصلت ✓', done: 'تم ✓', doneSub: 'وصلت رسالة «وصل بسلامة» للعائلة. شكراً!', already: 'هذا المشوار مؤكَّد من قبل ✓', notToday: 'هذا المشوار ليس اليوم.', bad: 'الرابط غير صحيح أو انتهى.', net: 'تعذّر الاتصال — حاول مرة ثانية.',
       odoTitle: 'قراءة عداد السيارة', odoHint: 'اكتب الرقم الظاهر في عداد الكيلومترات الآن.', odoLast: 'آخر قراءة', odoBtn: 'إرسال', odoDone: 'تم إرسال القراءة ✓ شكراً!', odoLow: 'الرقم أقل من آخر قراءة — تأكد منه.', odoHigh: 'الرقم كبير جداً — تأكد منه.', odoSoon: 'تم إرسال قراءة قبل قليل. أرسلها آخر اليوم.' },
@@ -34,13 +34,69 @@
     else show('<h1 class="err">' + t.bad + '</h1>');
   }
 
-  // End-of-day odometer (?d=)
+  // Family request link (?f=): anyone in the family requests a trip, no app, no account
+  if (ftoken) {
+    var en = q.get('l') === 'en';
+    var F = en
+      ? { dir: 'ltr', title: 'Request a trip', fam: 'with the driver of', name: 'Your name', pick: 'From', pickPh: 'Home', drop: 'To', dropPh: 'e.g. Al Malqa school', when: 'When', today: 'Today', tmr: 'Tomorrow', time: 'Time', send: 'Send request', done: 'Request sent ✓', doneSub: 'The family owner will approve it and the driver will get the schedule.', again: 'Request another trip', err: 'Please fill in your name, destination and time.', many: 'Too many requests today. Please call the family owner.' }
+      : { dir: 'rtl', title: 'اطلب مشوار', fam: 'مع سائق', name: 'اسمك', pick: 'من', pickPh: 'المنزل', drop: 'إلى', dropPh: 'مثال: مدرسة حي الملقا', when: 'متى', today: 'اليوم', tmr: 'بكرة', time: 'الوقت', send: 'أرسل الطلب', done: 'تم إرسال الطلب ✓', doneSub: 'يوافق عليه صاحب الشبكة ويوصل للسائق في جدوله.', again: 'اطلب مشوار آخر', err: 'اكتب اسمك والوجهة والوقت.', many: 'طلبات كثيرة اليوم — تواصل مع صاحب الشبكة.' };
+    document.documentElement.dir = F.dir;
+    if (!UUID.test(ftoken)) return result('bad');
+    var field = 'width:100%;height:52px;border-radius:14px;border:1.5px solid #E6E0D5;font-size:17px;padding:0 14px;margin:6px 0 12px;font-family:inherit;background:#fff';
+    var label = 'display:block;text-align:start;font-size:13px;color:#5A6577;font-weight:600';
+    var saved = ''; try { saved = localStorage.getItem('sawagi.name') || ''; } catch (e) {}
+    function form(family) {
+      document.title = 'سواقي — ' + F.title;
+      show('<h1>' + F.title + '</h1><p class="muted" style="margin-bottom:14px">' + F.fam + ' ' + esc(family) + '</p>' +
+        '<label style="' + label + '">' + F.name + '</label><input id="nm" style="' + field + '" value="' + esc(saved) + '">' +
+        '<label style="' + label + '">' + F.pick + '</label><input id="pk" style="' + field + '" placeholder="' + F.pickPh + '">' +
+        '<label style="' + label + '">' + F.drop + '</label><input id="dp" style="' + field + '" placeholder="' + F.dropPh + '">' +
+        '<label style="' + label + '">' + F.when + '</label><div style="display:flex;gap:8px;margin:6px 0 12px">' +
+        '<select id="dy" style="' + field + ';margin:0;flex:1"><option value="0">' + F.today + '</option><option value="1">' + F.tmr + '</option></select>' +
+        '<input id="tm" type="time" value="07:00" style="' + field + ';margin:0;flex:1;direction:ltr"></div>' +
+        '<p class="muted err" id="msg" style="min-height:22px;margin-bottom:8px"></p><button id="go" style="background:#0B62FE">' + F.send + '</button>');
+      document.getElementById('go').onclick = function () {
+        var nm = document.getElementById('nm').value.trim(), dp = document.getElementById('dp').value.trim();
+        var tm = document.getElementById('tm').value, dy = Number(document.getElementById('dy').value);
+        if (!nm || dp.length < 2 || !tm) { document.getElementById('msg').textContent = F.err; return; }
+        var at = new Date(); at.setDate(at.getDate() + dy);
+        at.setHours(Number(tm.split(':')[0]), Number(tm.split(':')[1]), 0, 0);
+        try { localStorage.setItem('sawagi.name', nm); } catch (e) {}
+        saved = nm;
+        var b = this; b.disabled = true;
+        rpc('family_request', { p_token: ftoken, p_name: nm, p_pickup: document.getElementById('pk').value.trim(), p_drop: dp, p_at: at.toISOString() }).then(function (r) {
+          if (r === 'ok') {
+            show('<div class="ok">✓</div><h1>' + F.done + '</h1><p class="muted" style="margin-bottom:16px">' + F.doneSub + '</p><button id="again" style="background:#0B62FE">' + F.again + '</button>');
+            document.getElementById('again').onclick = function () { form(family); };
+            return;
+          }
+          b.disabled = false;
+          document.getElementById('msg').textContent = r === 'too-many' ? F.many : r === 'not-found' ? t.bad : F.err;
+        }).catch(function () { b.disabled = false; document.getElementById('msg').textContent = t.net; });
+      };
+    }
+    rpc('family_info', { p_token: ftoken }).then(function (info) {
+      if (!info) return result('bad');
+      form(info.family || '');
+    }).catch(fail);
+    return;
+  }
+
+  // Driver "today" page (?d=): today's trips + end-of-day odometer
   if (dtoken) {
     if (!UUID.test(dtoken)) return result('bad');
     document.title = 'سواقي — ' + t.odoTitle;
-    rpc('driver_day', { p_token: dtoken }).then(function (d) {
+    var TT = { ar: ['مشاوير اليوم', 'لا مشاوير اليوم'], en: ["Today's trips", 'No trips today'], ur: ['آج کی سواریاں', 'آج کوئی سواری نہیں'], hi: ['आज की सवारियाँ', 'आज कोई सवारी नहीं'], bn: ['আজকের রাইড', 'আজ কোনো রাইড নেই'] }[q.get('l')] || ['مشاوير اليوم', 'لا مشاوير اليوم'];
+    var lang = q.get('l') || 'ar';
+    Promise.all([rpc('driver_day', { p_token: dtoken }), rpc('driver_today', { p_token: dtoken }).catch(function () { return []; })]).then(function (res) {
+      var d = res[0], trips = res[1] || [];
       if (!d) return result('bad');
-      show('<h1>' + t.odoTitle + '</h1><p class="muted">' + t.odoHint + '</p>' +
+      var list = '<h1 style="font-size:19px;text-align:start">' + TT[0] + '</h1>' + (trips.length ? trips.map(function (x) {
+        var tm = x.at ? new Date(x.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+        var doneMark = x.status === 'completed' ? ' ✓' : '';
+        return '<a href="c.html?t=' + esc(x.t) + '&l=' + esc(lang) + '" style="display:block;text-decoration:none;color:inherit"><div class="trip" style="margin:8px 0"><b>' + esc(tm) + (x.who ? ' · ' + esc(x.who) : '') + doneMark + '</b>' + esc(x.pickup) + ' ← ' + esc(x.drop) + '</div></a>';
+      }).join('') : '<p class="muted" style="margin:8px 0 16px">' + TT[1] + '</p>') + '<div style="height:1px;background:#E6E0D5;margin:18px 0"></div>';
+      show(list + '<h1>' + t.odoTitle + '</h1><p class="muted">' + t.odoHint + '</p>' +
         (d.last_km ? '<div class="trip"><b>' + t.odoLast + '</b>' + esc(Number(d.last_km).toLocaleString('en-US')) + ' km</div>' : '<div style="height:16px"></div>') +
         '<input id="km" inputmode="numeric" placeholder="42850" style="width:100%;height:60px;border-radius:16px;border:2px solid #E6E0D5;font-size:28px;font-weight:800;text-align:center;margin-bottom:10px;direction:ltr">' +
         '<p class="muted err" id="msg" style="min-height:22px;margin-bottom:8px"></p><button id="go" style="background:#0B62FE">' + t.odoBtn + '</button>');
