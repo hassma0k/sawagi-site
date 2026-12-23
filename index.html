@@ -3,146 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سواقي — كل مشاوير سائق العائلة في مكان واحد</title>
-<meta name="description" content="سواقي ينظّم مشاوير سائقك الخاص: العائلة تطلب، وأنت توافق، والسائق يعرف جدوله. كشف واضح لتقاسم التكاليف، وإشعار «وصل بسلامة». لسائقك أنت فقط.">
+<title>سواقي: جدول سائقك على واتساب، بلغته</title>
+<meta name="description" content="اكتب مشوار المدرسة مرة، ويوصل السائق جدوله على واتساب بالأوردو أو الهندية أو البنغالية. بدون تطبيق عنده. وتعرف إذا وصلوا.">
 <link rel="canonical" href="https://hassma0k.github.io/sawagi-site/">
 <meta name="theme-color" content="#0B62FE">
-
 <!-- Apple Smart App Banner (shows an "Open / Get" bar in Safari on iPhone) -->
 <meta name="apple-itunes-app" content="app-id=6806620276, app-argument=https://hassma0k.github.io/sawagi-site/go.html?c=web">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="سواقي — كل مشاوير سائق العائلة في مكان واحد">
-<meta property="og:description" content="اطلب، وافق، ويمشي السائق على الجدول — وتوصلك «وصل بسلامة». لسائقك أنت فقط.">
+<meta property="og:title" content="جدول سائقك يوصله على واتساب، بلغته">
+<meta property="og:description" content="السائق ما يحتاج تطبيق. وأنت تعرف إذا وصلوا.">
 <meta property="og:url" content="https://hassma0k.github.io/sawagi-site/">
-<meta property="og:image" content="https://hassma0k.github.io/sawagi-site/assets/og-image.png">
+<meta property="og:image" content="https://hassma0k.github.io/sawagi-site/assets/og-image.png?v=21">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-
+<link rel="stylesheet" href="assets/style.css?v=21">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"سواقي","alternateName":"Sawagi","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","inLanguage":"ar","url":"https://hassma0k.github.io/sawagi-site/","installUrl":"https://apps.apple.com/sa/app/id6806620276","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"سواقي","alternateName":"Sawagi","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","inLanguage":["ar","en"],"url":"https://hassma0k.github.io/sawagi-site/","installUrl":"https://apps.apple.com/sa/app/id6806620276","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}
 </script>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34"> سواقي</a>
-    <nav class="nav" aria-label="القائمة">
-      <a class="hide-sm" href="#how">كيف يعمل</a>
-      <a class="hide-sm" href="#features">المزايا</a>
-      <a href="privacy.html">الخصوصية</a>
-      <a href="support.html">الدعم</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34"> سواقي</a>
+  <nav class="nav" aria-label="القائمة">
+    <a href="dues.html" data-ar="حاسبة المستحقات" data-en="Dues calculator">حاسبة المستحقات</a>
+    <button type="button" class="langbtn" id="lang">English</button>
+  </nav>
+</div></header>
 
 <main>
-<section class="hero">
+<section class="hero2">
   <div class="wrap">
-    <div>
-      <h1>سواقي — كل مشاوير سائق العائلة في مكان واحد</h1>
-      <p class="lead">اطلب، وافق، ويمشي السائق على الجدول — وتوصلك «وصل بسلامة». لسائقك أنت فقط: لا تتصل عليه كل ربع ساعة، ولا تحسب التكاليف على الجوال.</p>
-      <div class="cta">
-        <a class="btn" href="go.html?c=web" id="cta-main">تحميل على App Store</a>
-        <a class="btn" href="app/" style="background:#fff;color:#0B62FE;border:2px solid #0B62FE;margin-inline-start:8px">أندرويد أو أي جوال: افتح من المتصفح</a>
-      </div>
-      <small>متاح على iPhone · أول ١٠٠ مشوار مجانًا · نسخة أندرويد قريبًا</small>
+    <div class="say">
+      <h1 data-ar="جدول سائقك يوصله على واتساب، بلغته" data-en="Your driver's schedule on WhatsApp, in their language">جدول سائقك يوصله على واتساب، بلغته</h1>
+      <p class="lead" data-ar="السائق ما يحتاج تطبيق. وأنت تعرف إذا وصلوا." data-en="No app on the driver's phone. And you know when they arrive.">السائق ما يحتاج تطبيق. وأنت تعرف إذا وصلوا.</p>
+      <a class="btn store" href="go.html?c=web" data-ar="حمّله مجاناً من App Store" data-en="Get it free on the App Store">حمّله مجاناً من App Store</a>
+      <p class="under v21" data-ar="تجهّز أول جدول في أقل من دقيقة، قبل أي تسجيل." data-en="Your first schedule takes under a minute, before any sign-up.">تجهّز أول جدول في أقل من دقيقة، قبل أي تسجيل.</p>
+      <p class="under"><a href="app/" data-ar="ما عندك آيفون؟ افتحه من المتصفح" data-en="No iPhone? Open it in the browser">ما عندك آيفون؟ افتحه من المتصفح</a></p>
     </div>
-    <div class="phones" aria-hidden="true">
-      <img src="assets/shot-templates.webp" alt="" width="480" height="1038" loading="eager">
-      <img src="assets/shot-approval.webp" alt="" width="480" height="1038" loading="eager">
-      <img src="assets/shot-statement.webp" alt="" width="480" height="1038" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <h2>ثلاث خطوات، وتنتهي المكالمات</h2>
-    <p class="sub">سواقي ليس تطبيق طلب سيارات. هو أداة لتنظيم مشاوير سائقك الخاص داخل عائلتك.</p>
-    <div class="grid c3">
-      <div class="card"><div class="step-n">١</div><h3>أنشئ شبكة عائلتك</h3><p>أضف سائقك، وادعُ أفراد العائلة بضغطة على واتساب. لا ينضم إلا من تدعوه أنت.</p></div>
-      <div class="card"><div class="step-n">٢</div><h3>اطلب ووافق</h3><p>العائلة تطلب المشوار، وأنت ترى التكلفة وتوافق. أو اطلب مشوارك بنفسك — أو فعّل الاعتماد التلقائي لمشاوير المدرسة.</p></div>
-      <div class="card"><div class="step-n">٣</div><h3>السائق يمشي على الجدول</h3><p>يرى جدول يومه، ويتنقّل بضغطة واحدة، وتصلك «وصل بسلامة» عند الوصول.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="soft" id="features">
-  <div class="wrap">
-    <h2>كل ما يحتاجه سائق العائلة</h2>
-    <p class="sub">مصمم لبيوت فيها سائق خاص ومشاوير مدرسة وعيادة وزيارات.</p>
-    <div class="grid c3">
-      <div class="card"><div class="ico">✅</div><h3>وافق وأنت تعرف التكلفة</h3><p>كل طلب يصلك بالمسافة والتكلفة: وافق، أو اقترح، أو ارفض.</p></div>
-      <div class="card"><div class="ico">🎒</div><h3>المدرسة والعيادة بضغطة</h3><p>قوالب جاهزة: مشوار المدرسة يتكرر أحد إلى خميس، وموعد العيادة بذهاب وانتظار وعودة.</p></div>
-      <div class="card"><div class="ico">📄</div><h3>كشف لكل فرد على واتساب</h3><p>كشف تقاسم التكاليف الشهري لكل فرد من العائلة والأقارب، بدل الحساب بالجوال.</p></div>
-      <div class="card"><div class="ico">🔔</div><h3>تذكير و«وصل بسلامة»</h3><p>تذكير للسائق قبل كل مشوار بـ١٥ دقيقة، وإشعار لك حين يصل أبناؤك إلى وجهتهم.</p></div>
-      <div class="card"><div class="ico">🌍</div><h3>السائق بلغته</h3><p>بطاقة دخول يرسلها لك التطبيق بالعربية أو الإنجليزية أو الهندية أو البنغالية أو الأوردو.</p></div>
-      <div class="card"><div class="ico">🔒</div><h3>خصوصية وفق PDPL</h3><p>شبكة مغلقة، ولا موقع في الخلفية، ولا بيع بيانات ولا إعلانات. <a href="privacy.html">اقرأ التفاصيل</a>.</p></div>
+    <div class="chat" role="img" aria-label="مثال لرسالة الجدول بالأوردو ثم إشعار الوصول">
+      <div class="who" data-ar="مثال: كذا يشوفها السائق" data-en="Example: what the driver sees">مثال: كذا يشوفها السائق</div>
+      <div class="msg" dir="rtl" lang="ur">📅 سواریاں: اتوار<br>السلام علیکم رحیم 👋<br><br><bdi dir="ltr">6:45 AM</bdi> · نورہ اور فہد<br>سے: گھر ← تک: مدرسہ الرواد<br><span>📍 نقشہ</span> &nbsp; <span>✅ پہنچ گیا</span></div>
+      <div class="ping"><b>🔔</b> <span data-ar="وصلوا بسلامة ✅ نورة وفهد في المدرسة" data-en="Arrived safely ✅ Noura and Fahad are at school">وصلوا بسلامة ✅ نورة وفهد في المدرسة</span></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>شاهد التطبيق</h2>
-    <div class="shots" aria-label="لقطات من التطبيق">
-      <img src="assets/shot-approval.webp" alt="بطاقة الموافقة على طلب مشوار" width="480" height="1038" loading="lazy">
-      <img src="assets/shot-templates.webp" alt="قوالب المدرسة والعيادة" width="480" height="1038" loading="lazy">
-      <img src="assets/shot-statement.webp" alt="كشف تقاسم التكاليف على واتساب" width="480" height="1038" loading="lazy">
-      <img src="assets/shot-pricing.webp" alt="حصة كل فرد" width="480" height="1038" loading="lazy">
-      <img src="assets/shot-driver.webp" alt="شاشة السائق" width="480" height="1038" loading="lazy">
-      <img src="assets/shot-private.webp" alt="بدعوة فقط" width="480" height="1038" loading="lazy">
+    <h2 data-ar="كيف يشتغل؟" data-en="How it works">كيف يشتغل؟</h2>
+    <div class="grid c3">
+      <div class="card"><div class="step-n">1</div>
+        <h3 class="v21" data-ar="اكتب المشوار مرة" data-en="Write the trip once">اكتب المشوار مرة</h3><p class="v21" data-ar="المدرسة أو الدوام، ويتكرر كل أسبوع بدون ما تعيده." data-en="School or work. It repeats every week without typing it again.">المدرسة أو الدوام، ويتكرر كل أسبوع بدون ما تعيده.</p>
+        <h3 class="v20" data-ar="اكتب المشوار" data-en="Write the trip">اكتب المشوار</h3><p class="v20" data-ar="المدرسة أو الدوام أو العيادة، بالمكان والوقت." data-en="School, work or a clinic, with the place and time.">المدرسة أو الدوام أو العيادة، بالمكان والوقت.</p>
+      </div>
+      <div class="card"><div class="step-n">2</div><h3 data-ar="أرسله بضغطة" data-en="Send it in one tap">أرسله بضغطة</h3><p data-ar="رسالة واتساب بالأوردو أو الهندية أو البنغالية أو الإنجليزية، مع رابط الخريطة." data-en="One WhatsApp message in Urdu, Hindi, Bengali, English or Arabic, with map links.">رسالة واتساب بالأوردو أو الهندية أو البنغالية أو الإنجليزية، مع رابط الخريطة.</p></div>
+      <div class="card"><div class="step-n">3</div><h3 data-ar="يوصلك «وصلوا»" data-en="Get “arrived”">يوصلك «وصلوا»</h3><p data-ar="السائق يضغط «وصلت» من نفس الرسالة، ويجيك إشعار. بدون تتبّع." data-en="The driver taps “Arrived” in the same message and you get an alert. No tracking.">السائق يضغط «وصلت» من نفس الرسالة، ويجيك إشعار. بدون تتبّع.</p></div>
     </div>
   </div>
 </section>
 
 <section class="soft">
   <div class="wrap">
-    <h2>مجاني للبداية</h2>
-    <p class="sub">أول ١٠٠ مشوار مجانًا، والأعضاء لا يدفعون أبدًا. وبعد أول مشوار يُعتمد تحصل على <span class="pill">تجربة برو ١٤ يومًا</span> تشمل كشف تقاسم التكاليف الشهري وسجل عمل السائق. الاشتراك عبر App Store فقط.</p>
-    <div class="note">سواقي أداة لإدارة سائقك الخاص؛ لا يتوسط في النقل ولا يحصّل أجورًا، ولا يوجد دفع بين الأفراد داخل التطبيق.</div>
+    <h2 data-ar="كم مستحقات سائقك اليوم؟" data-en="What is your driver owed today?">كم مستحقات سائقك اليوم؟</h2>
+    <p class="sub" data-ar="لائحة جديدة للعمالة المنزلية تسري في مارس 2027: إجازة 30 يوماً كل سنتين، وتذكرة، وراتب شهر عن كل أربع سنوات." data-en="New domestic worker rules start in March 2027: 30 days of leave every two years, a ticket, and a month of salary for every four years.">لائحة جديدة للعمالة المنزلية تسري في مارس 2027: إجازة 30 يوماً كل سنتين، وتذكرة، وراتب شهر عن كل أربع سنوات.</p>
+    <a class="btn" href="dues.html" data-ar="احسبها مجاناً" data-en="Work it out free">احسبها مجاناً</a>
   </div>
 </section>
 
-<section>
+<section class="v21">
   <div class="wrap">
-    <h2>أسئلة شائعة</h2>
-    <details><summary>هل سواقي تطبيق لطلب سيارة أو سائق؟</summary><p>لا. سواقي لتنظيم مشاوير سائقك الخاص الذي توظفه أنت. لا يعرض سائقين ولا يربطك بغرباء.</p></details>
-    <details><summary>هل يحتاج السائق إلى حساب؟</summary><p>نعم، تنشئ له حسابًا من التطبيق ثم ترسل له بطاقة الدخول على واتساب بلغته.</p></details>
-    <details><summary>هل يُتتبَّع موقعي أو موقع السائق؟</summary><p>لا نتتبع أحدًا في الخلفية. الموقع يُستخدم فقط عند اختيار نقطة الانطلاق أو عرض الطريق وأنت تستخدم التطبيق.</p></details>
-    <details><summary>كيف أحذف حسابي؟</summary><p>من الإعدادات داخل التطبيق ← حذف الحساب. التفاصيل في <a href="support.html#delete">صفحة الدعم</a>.</p></details>
-    <p><a href="support.html">لم تجد إجابتك؟ تواصل معنا</a></p>
+    <h2 data-ar="شاهد التطبيق" data-en="See the app">شاهد التطبيق</h2>
+    <div class="shots" id="shots21">
+      <img src="assets/v21/ar-1.webp" data-n="1" alt="رسالة الجدول قبل الإرسال" width="440" height="954" loading="lazy">
+      <img src="assets/v21/ar-2.webp" data-n="2" alt="الرئيسية: أرسل الجدول للسائق" width="440" height="954" loading="lazy">
+      <img src="assets/v21/ar-3.webp" data-n="3" alt="ملف السائق: المستحقات" width="440" height="954" loading="lazy">
+      <img src="assets/v21/ar-4.webp" data-n="4" alt="تسجيل الراتب والإيصال" width="440" height="954" loading="lazy">
+    </div>
   </div>
 </section>
 
-<section class="soft en" lang="en" dir="ltr" style="padding:36px 0">
+<section class="v21">
   <div class="wrap">
-    <h2>Sawagi — your family driver, organised</h2>
-    <p class="sub" style="margin-bottom:16px">Sawagi helps a household manage <strong>its own</strong> private driver: the family requests, you approve, the driver follows the schedule, and you get an “arrived safely” notification. One clear cost-sharing statement per person at month-end. Arabic-first, built for Saudi families. Not a ride-hailing app.</p>
-    <a class="btn" href="go.html?c=web">Download on the App Store</a>
+    <h2 data-ar="المجاني، وبرو" data-en="Free, and Pro">المجاني، وبرو</h2>
+    <div class="grid c2">
+      <div class="card"><h3 data-ar="مجاناً دائماً" data-en="Always free">مجاناً دائماً</h3><ul class="ticks">
+        <li data-ar="المشاوير وجدول السائق على واتساب" data-en="Trips and the WhatsApp schedule">المشاوير وجدول السائق على واتساب</li>
+        <li data-ar="إشعار الوصول" data-en="Arrival alerts">إشعار الوصول</li>
+        <li data-ar="مستحقات السائق وتنبيه إقامته" data-en="The driver's dues and iqama alert">مستحقات السائق وتنبيه إقامته</li></ul></div>
+      <div class="card"><h3>سواقي برو</h3><ul class="ticks">
+        <li data-ar="سجل الراتب، وإيصال للسائق بلغته" data-en="Salary records with a receipt in the driver's language">سجل الراتب، وإيصال للسائق بلغته</li>
+        <li data-ar="السلف: كم بقي وكم يُخصم" data-en="Advances: what is left and what to deduct">السلف: كم بقي وكم يُخصم</li>
+        <li data-ar="تنبيهات الرخصة والعقد والاستمارة والتأمين" data-en="Licence, contract, registration and insurance alerts">تنبيهات الرخصة والعقد والاستمارة والتأمين</li>
+        <li data-ar="ملف للعاملة وكل من يشتغل في البيت" data-en="A file for the housekeeper and everyone who works at home">ملف للعاملة وكل من يشتغل في البيت</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap narrow">
+    <h2 data-ar="أسئلة شائعة" data-en="Questions">أسئلة شائعة</h2>
+    <details><summary data-ar="هل السائق يحتاج تطبيقاً أو حساباً؟" data-en="Does the driver need an app or an account?">هل السائق يحتاج تطبيقاً أو حساباً؟</summary><p data-ar="لا. يوصله الجدول رسالة واتساب عادية، ويضغط «وصلت» من الرابط." data-en="No. The schedule is a normal WhatsApp message and “Arrived” is a link in it.">لا. يوصله الجدول رسالة واتساب عادية، ويضغط «وصلت» من الرابط.</p></details>
+    <details><summary data-ar="هل يتتبّع السائق؟" data-en="Does it track the driver?">هل يتتبّع السائق؟</summary><p data-ar="لا. تعرف بالوصول إذا ضغط السائق «وصلت»، ولا نتابع موقع أحد." data-en="No. You know they arrived when the driver taps “Arrived”. We follow nobody's location.">لا. تعرف بالوصول إذا ضغط السائق «وصلت»، ولا نتابع موقع أحد.</p></details>
+    <details><summary data-ar="هل هو تطبيق لطلب سائق؟" data-en="Is it a ride-hailing app?">هل هو تطبيق لطلب سائق؟</summary><p data-ar="لا. هو لتنظيم سائقك الخاص اللي يشتغل عندكم." data-en="No. It organises your own private driver.">لا. هو لتنظيم سائقك الخاص اللي يشتغل عندكم.</p></details>
+    <details><summary data-ar="من يشوف بيانات عائلتي؟" data-en="Who sees my family's data?">من يشوف بيانات عائلتي؟</summary><p><span data-ar="أنت ومن تدعوه فقط. لا نبيعها ولا نعلن داخل التطبيق، وتحذف حسابك متى شئت." data-en="Only you and the people you invite. We don't sell it or show ads, and you can delete your account any time.">أنت ومن تدعوه فقط. لا نبيعها ولا نعلن داخل التطبيق، وتحذف حسابك متى شئت.</span> <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</a></p></details>
+    <a class="btn full store" style="margin-top:18px" href="go.html?c=web" data-ar="حمّل سواقي مجاناً" data-en="Get Sawagi free">حمّل سواقي مجاناً</a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>© سواقي · Sawagi</div>
-    <nav aria-label="روابط">
-      <a href="privacy.html">سياسة الخصوصية</a>
-      <a href="support.html">الدعم</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">شروط الاستخدام (Apple)</a>
-    </nav>
-  </div>
-</footer>
+<footer><div class="wrap"><div>© سواقي · Sawagi</div>
+  <nav aria-label="روابط"><a href="privacy.html">سياسة الخصوصية</a><a href="support.html">الدعم</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">شروط الاستخدام (Apple)</a></nav>
+</div></footer>
+<script src="assets/site.js?v=21"></script>
+<script>document.addEventListener('lang',function(e){document.querySelectorAll('#shots21 img').forEach(function(i){i.src='assets/v21/'+e.detail+'-'+i.dataset.n+'.webp'})})</script>
 </body>
 </html>

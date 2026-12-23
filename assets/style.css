@@ -100,3 +100,52 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: 
 footer a { color: var(--slate); }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .en { direction: ltr; text-align: left; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* ---------- 2.1 ---------- */
+/* What the App Store version does today / what 2.1 adds (site.js flips it when 2.1 is live). */
+html:not(.v21-live) .v21 { display: none !important; }
+html.v21-live .v20 { display: none !important; }
+html[dir="ltr"] body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'IBM Plex Sans Arabic', sans-serif; }
+.wrap.narrow { max-width: 620px; }
+.langbtn { border: 0; background: var(--tint); color: var(--blue); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+.nav { align-items: center; }
+.btn.full { width: 100%; }
+.hero2 { padding: 34px 0 40px; background: linear-gradient(180deg, var(--tint), var(--bg)); }
+.hero2 .wrap { display: grid; gap: 28px; }
+.hero2 h1 { font-size: clamp(31px, 8.4vw, 52px); line-height: 1.32; margin: 0 0 12px; font-weight: 700; text-wrap: balance; }
+.hero2 .lead { font-size: clamp(18px, 4.6vw, 22px); margin: 0 0 22px; color: var(--slate); }
+.hero2 .btn { width: 100%; font-size: 18px; min-height: 58px; }
+.under { margin: 12px 0 0; font-size: 15px; color: var(--slate); text-align: center; }
+.chat { background: #E9E2D8; border-radius: 24px; padding: 16px; color: #111B21; max-width: 460px; width: 100%; margin: 0 auto; }
+.chat .who { text-align: center; font-size: 13px; font-weight: 700; color: #6B6256; margin-bottom: 10px; }
+.chat .msg { background: #DCF8C6; border-radius: 16px; padding: 14px 16px; font-size: 17px; line-height: 1.9; text-align: right; }
+.chat .msg span { color: #0B62FE; font-weight: 600; }
+.chat .ping { background: #fff; border-radius: 16px; padding: 12px 16px; margin-top: 10px; font-weight: 700; color: #1B7A34; font-size: 16px; }
+@media (min-width: 860px) { .hero2 { padding: 64px 0; } .hero2 .wrap { grid-template-columns: 1.1fr 1fr; align-items: center; } .hero2 .btn { width: auto; padding: 0 34px; } .under { text-align: start; } }
+.ticks { list-style: none; margin: 6px 0 0; padding: 0; }
+.ticks li { padding: 7px 30px 7px 0; position: relative; }
+html[dir="ltr"] .ticks li { padding: 7px 0 7px 30px; }
+.ticks li::before { content: '✓'; position: absolute; inset-inline-start: 2px; color: var(--green); font-weight: 800; }
+/* calculator */
+.calc { padding: 30px 0 50px; }
+.calc h1 { font-size: clamp(29px, 7.6vw, 40px); line-height: 1.35; margin: 0 0 6px; font-weight: 700; }
+.calc .sub { margin-bottom: 18px; }
+.calc h2 { font-size: 23px; margin-top: 34px; }
+.calc label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.calc input:not([type=checkbox]), .calc select { width: 100%; height: 54px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; font-size: 18px; padding: 0 14px; margin-bottom: 16px; }
+.calc input:focus-visible, .calc select:focus-visible, .btn:focus-visible, .langbtn:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row3 { display: grid; grid-template-columns: 1fr 1.5fr 1.2fr; gap: 8px; }
+.row3 select { padding: 0 8px; }
+.calc .check { display: flex; gap: 10px; align-items: center; font-weight: 500; min-height: 44px; }
+.calc .check input { width: 24px; height: 24px; accent-color: var(--blue); flex: none; }
+.err { color: #C4271E; font-weight: 600; min-height: 1.4em; margin: 4px 0 8px; font-size: 15px; }
+.calc .card { margin-bottom: 16px; }
+.result .muted { font-size: 15px; }
+.result .big { font-size: clamp(34px, 10vw, 46px); line-height: 1.3; font-weight: 700; color: var(--blue); margin: 2px 0 10px; }
+.result dl { margin: 0 0 12px; }
+.result dl div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.result dt { color: var(--ink); } .result dd { margin: 0; font-weight: 700; text-align: end; }
+.result .fine { font-size: 13.5px; line-height: 1.7; margin-bottom: 8px; }
+.card.app { display: grid; grid-template-columns: 56px 1fr; gap: 16px; background: var(--tint); border-color: transparent; }
+.card.app img { border-radius: 14px; } .card.app h2 { margin: 0 0 4px; font-size: 20px; } .card.app .btn { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

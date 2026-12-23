@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>احسب مستحقات السائق أو العاملة المنزلية | سواقي</title>
+<meta name="description" content="حاسبة مجانية لمستحقات العمالة المنزلية: الإجازة والتذكرة ومكافأة نهاية الخدمة، حسب اللائحة الجديدة التي تسري في مارس 2027. بدون تسجيل.">
+<link rel="canonical" href="https://hassma0k.github.io/sawagi-site/dues.html">
+<meta name="theme-color" content="#0B62FE">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="كم مستحقات سائقك اليوم؟">
+<meta property="og:description" content="الإجازة والتذكرة ومكافأة نهاية الخدمة، حسب اللائحة الجديدة. حساب مجاني في نصف دقيقة.">
+<meta property="og:url" content="https://hassma0k.github.io/sawagi-site/dues.html">
+<meta property="og:image" content="https://hassma0k.github.io/sawagi-site/assets/og-dues.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=21">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34"> سواقي</a>
+  <nav class="nav" aria-label="اللغة"><button type="button" class="langbtn" id="lang">English</button></nav>
+</div></header>
+
+<main>
+<section class="calc">
+  <div class="wrap narrow">
+    <h1 data-ar="كم مستحقات سائقك اليوم؟" data-en="What is your driver owed today?">كم مستحقات سائقك اليوم؟</h1>
+    <p class="sub" data-ar="الإجازة والتذكرة ومكافأة نهاية الخدمة. للسائق والعاملة المنزلية." data-en="Leave, ticket and end-of-service award. For drivers and other domestic workers.">الإجازة والتذكرة ومكافأة نهاية الخدمة. للسائق والعاملة المنزلية.</p>
+
+    <form id="f" class="card" novalidate>
+      <label for="sal" data-ar="الراتب الشهري (ريال)" data-en="Monthly salary (SAR)">الراتب الشهري (ريال)</label>
+      <input id="sal" inputmode="numeric" placeholder="1500" autocomplete="off">
+      <label data-ar="أول يوم عمل" data-en="First working day">أول يوم عمل</label>
+      <div class="row3">
+        <select id="d" aria-label="اليوم"></select>
+        <select id="m" aria-label="الشهر"></select>
+        <select id="y" aria-label="السنة"></select>
+      </div>
+      <label class="check"><input type="checkbox" id="took"> <span data-ar="أخذ إجازته الطويلة الأخيرة" data-en="Already took the last long leave">أخذ إجازته الطويلة الأخيرة</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn full" type="submit" data-ar="احسب" data-en="Work it out">احسب</button>
+    </form>
+
+    <div id="out" class="card result" hidden aria-live="polite">
+      <p class="muted" id="len"></p>
+      <p class="big" id="total"></p>
+      <dl id="rows"></dl>
+      <p class="fine" data-ar="تقدير حسب لائحة العمالة المنزلية الجديدة (تسري في مارس 2027): إجازة مدفوعة 30 يوماً عن كل سنتين عند تجديد العقد، وتُدفع نقداً عند انتهائه إن لم تؤخذ، وتذكرة عودة كل سنتين، وراتب شهر عن كل أربع سنوات متتالية. لا يشمل السلف ولا الرواتب المتأخرة. ليس استشارة قانونية." data-en="An estimate under the new domestic worker rules (in force March 2027): 30 paid days for every two years when the contract is renewed, paid in cash at the end if not taken, a return ticket every two years, and one month of salary for every four consecutive years. Advances and unpaid salaries are not included. Not legal advice.">تقدير حسب لائحة العمالة المنزلية الجديدة (تسري في مارس 2027): إجازة مدفوعة 30 يوماً عن كل سنتين عند تجديد العقد، وتُدفع نقداً عند انتهائه إن لم تؤخذ، وتذكرة عودة كل سنتين، وراتب شهر عن كل أربع سنوات متتالية. لا يشمل السلف ولا الرواتب المتأخرة. ليس استشارة قانونية.</p>
+      <p class="fine"><a href="https://uqn.gov.sa/decisions-and-regulations/4002639" rel="noopener" data-ar="نص اللائحة في صحيفة أم القرى" data-en="The rules in Umm Al-Qura (Arabic)">نص اللائحة في صحيفة أم القرى</a></p>
+      <button class="btn wa full" type="button" id="share" data-ar="أرسل الحساب على واتساب" data-en="Share it on WhatsApp">أرسل الحساب على واتساب</button>
+    </div>
+
+    <div class="card app">
+      <img src="assets/logo.png" alt="" width="56" height="56">
+      <div>
+        <h2 data-ar="خلّ الحساب محدّثاً لوحده" data-en="Keep it up to date by itself">خلّ الحساب محدّثاً لوحده</h2>
+        <p data-ar="سواقي يرسل جدول السائق على واتساب بلغته، ويحسب لك مستحقاته، ويذكّرك قبل انتهاء إقامته." data-en="Sawagi sends the driver a WhatsApp schedule in their language, works out the dues and reminds you before the iqama expires." class="v21">سواقي يرسل جدول السائق على واتساب بلغته، ويحسب لك مستحقاته، ويذكّرك قبل انتهاء إقامته.</p>
+        <p data-ar="سواقي يرسل جدول السائق على واتساب بلغته، ويذكّرك قبل انتهاء إقامته." data-en="Sawagi sends the driver a WhatsApp schedule in their language and reminds you before the iqama expires." class="v20">سواقي يرسل جدول السائق على واتساب بلغته، ويذكّرك قبل انتهاء إقامته.</p>
+        <a class="btn full store" href="go.html?c=dues" data-ar="حمّل سواقي مجاناً" data-en="Get Sawagi free">حمّل سواقي مجاناً</a>
+      </div>
+    </div>
+
+    <h2 data-ar="أسئلة يسألها أصحاب المنازل" data-en="Questions households ask">أسئلة يسألها أصحاب المنازل</h2>
+    <details><summary data-ar="كم أقدر أخصم من الراتب مقابل السلفة؟" data-en="How much can I deduct for an advance?">كم أقدر أخصم من الراتب مقابل السلفة؟</summary><p data-ar="ربع الراتب في الشهر كحد أقصى (المادة 26). راتب 1,500 ريال يعني 375 ريالاً كحد أقصى." data-en="A quarter of the monthly salary at most (Article 26). For SAR 1,500 that is SAR 375.">ربع الراتب في الشهر كحد أقصى (المادة 26). راتب 1,500 ريال يعني 375 ريالاً كحد أقصى.</p></details>
+    <details><summary data-ar="كم مدة التجربة؟" data-en="How long is probation?">كم مدة التجربة؟</summary><p data-ar="90 يوماً من أول يوم عمل (المادة 14)." data-en="90 days from the first working day (Article 14).">90 يوماً من أول يوم عمل (المادة 14).</p></details>
+    <details><summary data-ar="من يدفع الإقامة وتجديدها؟" data-en="Who pays for the iqama and its renewal?">من يدفع الإقامة وتجديدها؟</summary><p data-ar="صاحب العمل، ولا يجوز له الاحتفاظ بجواز العامل (المادة 20)." data-en="The employer, who may not hold the worker's passport (Article 20).">صاحب العمل، ولا يجوز له الاحتفاظ بجواز العامل (المادة 20).</p></details>
+    <details><summary data-ar="متى أسلّم المستحقات بعد انتهاء العقد؟" data-en="When are dues paid after the contract ends?">متى أسلّم المستحقات بعد انتهاء العقد؟</summary><p data-ar="خلال أسبوع من انتهاء العقد، أو أسبوعين إذا أنهاه العامل (المادة 31)." data-en="Within a week of the contract ending, or two weeks if the worker ended it (Article 31).">خلال أسبوع من انتهاء العقد، أو أسبوعين إذا أنهاه العامل (المادة 31).</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div>© سواقي · Sawagi</div><nav aria-label="روابط"><a href="./">الرئيسية</a><a href="privacy.html">الخصوصية</a><a href="support.html">الدعم</a></nav></div></footer>
+<script src="assets/site.js?v=21"></script>
+<script src="assets/dues.js?v=21"></script>
+</body>
+</html>

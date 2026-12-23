@@ -5,16 +5,16 @@
   var q = new URLSearchParams(location.search);
   var token = q.get('t') || '', dtoken = q.get('d') || '', ftoken = q.get('f') || '';
   var L = {
-    ar: { dir: 'rtl', title: 'المشوار', from: 'من', to: 'إلى', pick: 'استلمت الراكب', picked: 'تم ✓ — الراكب معك. اضغط «وصلت» عند الوصول.', btn: 'وصلت ✓', done: 'تم ✓', doneSub: 'وصلت رسالة «وصل بسلامة» للعائلة. شكراً!', already: 'هذا المشوار مؤكَّد من قبل ✓', notToday: 'هذا المشوار ليس اليوم.', bad: 'الرابط غير صحيح أو انتهى.', net: 'تعذّر الاتصال — حاول مرة ثانية.',
-      odoTitle: 'قراءة عداد السيارة', odoHint: 'اكتب الرقم الظاهر في عداد الكيلومترات الآن.', odoLast: 'آخر قراءة', odoBtn: 'إرسال', odoDone: 'تم إرسال القراءة ✓ شكراً!', odoLow: 'الرقم أقل من آخر قراءة — تأكد منه.', odoHigh: 'الرقم كبير جداً — تأكد منه.', odoSoon: 'تم إرسال قراءة قبل قليل. أرسلها آخر اليوم.' },
-    en: { dir: 'ltr', title: 'Trip', from: 'From', to: 'To', pick: 'Passenger picked up', picked: 'Done ✓ — passenger on board. Tap “Arrived” on arrival.', btn: 'Arrived ✓', done: 'Done ✓', doneSub: 'The family got the “arrived safely” message. Thank you!', already: 'This trip is already confirmed ✓', notToday: 'This trip is not today.', bad: 'This link is not valid or has expired.', net: 'Could not connect — please try again.',
-      odoTitle: 'Car odometer', odoHint: 'Type the number shown on the odometer now.', odoLast: 'Last reading', odoBtn: 'Send', odoDone: 'Reading sent ✓ Thank you!', odoLow: 'Lower than the last reading — please check.', odoHigh: 'That number is too high — please check.', odoSoon: 'A reading was sent a moment ago. Send it at the end of the day.' },
-    ur: { dir: 'rtl', title: 'سواری', from: 'سے', to: 'تک', pick: 'سواری بٹھا لی', picked: 'ہو گیا ✓ — سواری ساتھ ہے۔ پہنچ کر «پہنچ گیا» دبائیں۔', btn: 'پہنچ گیا ✓', done: 'ہو گیا ✓', doneSub: 'گھر والوں کو «بخیریت پہنچ گئے» کا پیغام مل گیا۔ شکریہ!', already: 'یہ سواری پہلے ہی تصدیق شدہ ہے ✓', notToday: 'یہ سواری آج کی نہیں ہے۔', bad: 'یہ لنک درست نہیں یا ختم ہو گیا ہے۔', net: 'رابطہ نہیں ہو سکا — دوبارہ کوشش کریں۔',
-      odoTitle: 'گاڑی کا میٹر', odoHint: 'میٹر پر اس وقت جو نمبر ہے وہ لکھیں۔', odoLast: 'آخری ریڈنگ', odoBtn: 'بھیجیں', odoDone: 'ریڈنگ بھیج دی ✓ شکریہ!', odoLow: 'نمبر پچھلی ریڈنگ سے کم ہے — چیک کریں۔', odoHigh: 'نمبر بہت زیادہ ہے — چیک کریں۔', odoSoon: 'ابھی ریڈنگ بھیجی گئی ہے۔ دن کے آخر میں بھیجیں۔' },
-    hi: { dir: 'ltr', title: 'सवारी', from: 'से', to: 'तक', pick: 'सवारी बैठा ली', picked: 'हो गया ✓ — सवारी साथ है। पहुँचकर «पहुँच गया» दबाएँ।', btn: 'पहुँच गया ✓', done: 'हो गया ✓', doneSub: 'परिवार को «सुरक्षित पहुँचे» संदेश मिल गया। धन्यवाद!', already: 'यह सवारी पहले ही पुष्टि हो चुकी है ✓', notToday: 'यह सवारी आज की नहीं है।', bad: 'यह लिंक सही नहीं है या समाप्त हो गया है।', net: 'कनेक्ट नहीं हो सका — फिर से कोशिश करें।',
-      odoTitle: 'गाड़ी का मीटर', odoHint: 'मीटर पर अभी जो नंबर है वह लिखें।', odoLast: 'पिछली रीडिंग', odoBtn: 'भेजें', odoDone: 'रीडिंग भेज दी ✓ धन्यवाद!', odoLow: 'नंबर पिछली रीडिंग से कम है — जाँच लें।', odoHigh: 'नंबर बहुत ज़्यादा है — जाँच लें।', odoSoon: 'अभी रीडिंग भेजी गई है। दिन के अंत में भेजें।' },
-    bn: { dir: 'ltr', title: 'রাইড', from: 'থেকে', to: 'পর্যন্ত', pick: 'যাত্রী তুলেছি', picked: 'হয়ে গেছে ✓ — যাত্রী সাথে আছে। পৌঁছে «পৌঁছেছি» চাপুন।', btn: 'পৌঁছেছি ✓', done: 'হয়ে গেছে ✓', doneSub: 'পরিবার «নিরাপদে পৌঁছেছে» বার্তা পেয়েছে। ধন্যবাদ!', already: 'এই রাইড আগেই নিশ্চিত হয়েছে ✓', notToday: 'এই রাইড আজকের নয়।', bad: 'লিংকটি সঠিক নয় বা মেয়াদ শেষ।', net: 'সংযোগ হয়নি — আবার চেষ্টা করুন।',
-      odoTitle: 'গাড়ির মিটার', odoHint: 'মিটারে এখন যে নম্বর আছে তা লিখুন।', odoLast: 'শেষ রিডিং', odoBtn: 'পাঠান', odoDone: 'রিডিং পাঠানো হয়েছে ✓ ধন্যবাদ!', odoLow: 'নম্বরটি শেষ রিডিংয়ের চেয়ে কম — যাচাই করুন।', odoHigh: 'নম্বরটি অনেক বেশি — যাচাই করুন।', odoSoon: 'এইমাত্র রিডিং পাঠানো হয়েছে। দিনের শেষে পাঠান।' }
+    ar: { dir: 'rtl', title: 'المشوار', from: 'من', to: 'إلى', pick: 'استلمت الراكب', picked: 'تم ✓: الراكب معك. اضغط «وصلت» عند الوصول.', btn: 'وصلت ✓', done: 'تم ✓', doneSub: 'وصلت رسالة «وصل بسلامة» للعائلة. شكراً!', already: 'هذا المشوار مؤكَّد من قبل ✓', notToday: 'هذا المشوار ليس اليوم.', bad: 'الرابط غير صحيح أو انتهى.', net: 'تعذّر الاتصال: حاول مرة ثانية.',
+      odoTitle: 'قراءة عداد السيارة', odoHint: 'اكتب الرقم الظاهر في عداد الكيلومترات الآن.', odoLast: 'آخر قراءة', odoBtn: 'إرسال', odoDone: 'تم إرسال القراءة ✓ شكراً!', odoLow: 'الرقم أقل من آخر قراءة: تأكد منه.', odoHigh: 'الرقم كبير جداً: تأكد منه.', odoSoon: 'تم إرسال قراءة قبل قليل. أرسلها آخر اليوم.' },
+    en: { dir: 'ltr', title: 'Trip', from: 'From', to: 'To', pick: 'Passenger picked up', picked: 'Done ✓: passenger on board. Tap “Arrived” on arrival.', btn: 'Arrived ✓', done: 'Done ✓', doneSub: 'The family got the “arrived safely” message. Thank you!', already: 'This trip is already confirmed ✓', notToday: 'This trip is not today.', bad: 'This link is not valid or has expired.', net: 'Could not connect: please try again.',
+      odoTitle: 'Car odometer', odoHint: 'Type the number shown on the odometer now.', odoLast: 'Last reading', odoBtn: 'Send', odoDone: 'Reading sent ✓ Thank you!', odoLow: 'Lower than the last reading: please check.', odoHigh: 'That number is too high: please check.', odoSoon: 'A reading was sent a moment ago. Send it at the end of the day.' },
+    ur: { dir: 'rtl', title: 'سواری', from: 'سے', to: 'تک', pick: 'سواری بٹھا لی', picked: 'ہو گیا ✓: سواری ساتھ ہے۔ پہنچ کر «پہنچ گیا» دبائیں۔', btn: 'پہنچ گیا ✓', done: 'ہو گیا ✓', doneSub: 'گھر والوں کو «بخیریت پہنچ گئے» کا پیغام مل گیا۔ شکریہ!', already: 'یہ سواری پہلے ہی تصدیق شدہ ہے ✓', notToday: 'یہ سواری آج کی نہیں ہے۔', bad: 'یہ لنک درست نہیں یا ختم ہو گیا ہے۔', net: 'رابطہ نہیں ہو سکا: دوبارہ کوشش کریں۔',
+      odoTitle: 'گاڑی کا میٹر', odoHint: 'میٹر پر اس وقت جو نمبر ہے وہ لکھیں۔', odoLast: 'آخری ریڈنگ', odoBtn: 'بھیجیں', odoDone: 'ریڈنگ بھیج دی ✓ شکریہ!', odoLow: 'نمبر پچھلی ریڈنگ سے کم ہے: چیک کریں۔', odoHigh: 'نمبر بہت زیادہ ہے: چیک کریں۔', odoSoon: 'ابھی ریڈنگ بھیجی گئی ہے۔ دن کے آخر میں بھیجیں۔' },
+    hi: { dir: 'ltr', title: 'सवारी', from: 'से', to: 'तक', pick: 'सवारी बैठा ली', picked: 'हो गया ✓: सवारी साथ है। पहुँचकर «पहुँच गया» दबाएँ।', btn: 'पहुँच गया ✓', done: 'हो गया ✓', doneSub: 'परिवार को «सुरक्षित पहुँचे» संदेश मिल गया। धन्यवाद!', already: 'यह सवारी पहले ही पुष्टि हो चुकी है ✓', notToday: 'यह सवारी आज की नहीं है।', bad: 'यह लिंक सही नहीं है या समाप्त हो गया है।', net: 'कनेक्ट नहीं हो सका: फिर से कोशिश करें।',
+      odoTitle: 'गाड़ी का मीटर', odoHint: 'मीटर पर अभी जो नंबर है वह लिखें।', odoLast: 'पिछली रीडिंग', odoBtn: 'भेजें', odoDone: 'रीडिंग भेज दी ✓ धन्यवाद!', odoLow: 'नंबर पिछली रीडिंग से कम है: जाँच लें।', odoHigh: 'नंबर बहुत ज़्यादा है: जाँच लें।', odoSoon: 'अभी रीडिंग भेजी गई है। दिन के अंत में भेजें।' },
+    bn: { dir: 'ltr', title: 'রাইড', from: 'থেকে', to: 'পর্যন্ত', pick: 'যাত্রী তুলেছি', picked: 'হয়ে গেছে ✓: যাত্রী সাথে আছে। পৌঁছে «পৌঁছেছি» চাপুন।', btn: 'পৌঁছেছি ✓', done: 'হয়ে গেছে ✓', doneSub: 'পরিবার «নিরাপদে পৌঁছেছে» বার্তা পেয়েছে। ধন্যবাদ!', already: 'এই রাইড আগেই নিশ্চিত হয়েছে ✓', notToday: 'এই রাইড আজকের নয়।', bad: 'লিংকটি সঠিক নয় বা মেয়াদ শেষ।', net: 'সংযোগ হয়নি: আবার চেষ্টা করুন।',
+      odoTitle: 'গাড়ির মিটার', odoHint: 'মিটারে এখন যে নম্বর আছে তা লিখুন।', odoLast: 'শেষ রিডিং', odoBtn: 'পাঠান', odoDone: 'রিডিং পাঠানো হয়েছে ✓ ধন্যবাদ!', odoLow: 'নম্বরটি শেষ রিডিংয়ের চেয়ে কম: যাচাই করুন।', odoHigh: 'নম্বরটি অনেক বেশি: যাচাই করুন।', odoSoon: 'এইমাত্র রিডিং পাঠানো হয়েছে। দিনের শেষে পাঠান।' }
   };
   var t = L[q.get('l')] || L.ar;
   document.documentElement.dir = t.dir;
@@ -39,14 +39,14 @@
     var en = q.get('l') === 'en';
     var F = en
       ? { dir: 'ltr', title: 'Request a trip', fam: 'with the driver of', name: 'Your name', pick: 'From', pickPh: 'Home', drop: 'To', dropPh: 'e.g. Al Malqa school', when: 'When', today: 'Today', tmr: 'Tomorrow', time: 'Time', send: 'Send request', done: 'Request sent ✓', doneSub: 'The family owner will approve it and the driver will get the schedule.', again: 'Request another trip', err: 'Please fill in your name, destination and time.', many: 'Too many requests today. Please call the family owner.' }
-      : { dir: 'rtl', title: 'اطلب مشوار', fam: 'مع سائق', name: 'اسمك', pick: 'من', pickPh: 'المنزل', drop: 'إلى', dropPh: 'مثال: مدرسة حي الملقا', when: 'متى', today: 'اليوم', tmr: 'بكرة', time: 'الوقت', send: 'أرسل الطلب', done: 'تم إرسال الطلب ✓', doneSub: 'يوافق عليه صاحب الشبكة ويوصل للسائق في جدوله.', again: 'اطلب مشوار آخر', err: 'اكتب اسمك والوجهة والوقت.', many: 'طلبات كثيرة اليوم — تواصل مع صاحب الشبكة.' };
+      : { dir: 'rtl', title: 'اطلب مشوار', fam: 'مع سائق', name: 'اسمك', pick: 'من', pickPh: 'المنزل', drop: 'إلى', dropPh: 'مثال: مدرسة حي الملقا', when: 'متى', today: 'اليوم', tmr: 'بكرة', time: 'الوقت', send: 'أرسل الطلب', done: 'تم إرسال الطلب ✓', doneSub: 'يوافق عليه صاحب الحساب ويوصل للسائق في جدوله.', again: 'اطلب مشوار آخر', err: 'اكتب اسمك والوجهة والوقت.', many: 'طلبات كثيرة اليوم، تواصل مع صاحب الحساب.' };
     document.documentElement.dir = F.dir;
     if (!UUID.test(ftoken)) return result('bad');
     var field = 'width:100%;height:52px;border-radius:14px;border:1.5px solid #E6E0D5;font-size:17px;padding:0 14px;margin:6px 0 12px;font-family:inherit;background:#fff';
     var label = 'display:block;text-align:start;font-size:13px;color:#5A6577;font-weight:600';
     var saved = ''; try { saved = localStorage.getItem('sawagi.name') || ''; } catch (e) {}
     function form(family) {
-      document.title = 'سواقي — ' + F.title;
+      document.title = 'سواقي: ' + F.title;
       show('<h1>' + F.title + '</h1><p class="muted" style="margin-bottom:14px">' + F.fam + ' ' + esc(family) + '</p>' +
         '<label style="' + label + '">' + F.name + '</label><input id="nm" style="' + field + '" value="' + esc(saved) + '">' +
         '<label style="' + label + '">' + F.pick + '</label><input id="pk" style="' + field + '" placeholder="' + F.pickPh + '">' +
@@ -85,7 +85,7 @@
   // Driver "today" page (?d=): today's trips + end-of-day odometer
   if (dtoken) {
     if (!UUID.test(dtoken)) return result('bad');
-    document.title = 'سواقي — ' + t.odoTitle;
+    document.title = 'سواقي: ' + t.odoTitle;
     var TT = { ar: ['مشاوير اليوم', 'لا مشاوير اليوم'], en: ["Today's trips", 'No trips today'], ur: ['آج کی سواریاں', 'آج کوئی سواری نہیں'], hi: ['आज की सवारियाँ', 'आज कोई सवारी नहीं'], bn: ['আজকের রাইড', 'আজ কোনো রাইড নেই'] }[q.get('l')] || ['مشاوير اليوم', 'لا مشاوير اليوم'];
     var lang = q.get('l') || 'ar';
     Promise.all([rpc('driver_day', { p_token: dtoken }), rpc('driver_today', { p_token: dtoken }).catch(function () { return []; })]).then(function (res) {
@@ -119,7 +119,7 @@
 
   // One trip (?t=): "picked up", then "arrived"
   if (!UUID.test(token)) return result('bad');
-  document.title = 'سواقي — ' + t.title;
+  document.title = 'سواقي: ' + t.title;
   rpc('driver_trip', { p_token: token }).then(function (trip) {
     if (!trip) return result('bad');
     if (trip.status === 'completed') return result('already');
