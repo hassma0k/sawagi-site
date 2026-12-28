@@ -74,9 +74,7 @@ var CONFIG = {
       a.href = play; a.textContent = 'فتح في Google Play';
       location.replace(play);
     } else {
-      document.getElementById('title').textContent = 'نسخة أندرويد قريبًا';
-      document.getElementById('msg').textContent = 'سواقي متاح الآن على iPhone، ونسخة أندرويد في الطريق. يمكنك الاطلاع على صفحتنا.';
-      a.href = 'index.html'; a.textContent = 'الصفحة الرئيسية';
+      location.replace('android.html');   // the test sign-up page, until the app is public on Google Play
     }
     return;
   }

@@ -1,4 +1,4 @@
-// Language switch + "is 2.1 live yet?" (shared by the home page and the dues calculator).
+// Language switch (shared by the public pages).
 (function () {
   var html = document.documentElement;
   var q = new URLSearchParams(location.search);
@@ -8,6 +8,8 @@
     document.querySelectorAll('[data-ar]').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
     var b = document.getElementById('lang');
     if (b) b.textContent = l === 'ar' ? 'English' : 'عربي';
+    var ti = html.getAttribute('data-title-' + l);
+    if (ti) document.title = ti;
     document.dispatchEvent(new CustomEvent('lang', { detail: l }));
   }
   var saved = null;
@@ -27,17 +29,4 @@
     var c = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
     if (c) document.querySelectorAll('a.store').forEach(function (a) { a.href = 'go.html?c=' + c; });
   });
-  // Apple's public lookup says which version is on the App Store. Until 2.1 is approved the page
-  // only describes what the current version does; the day it goes live the page updates itself.
-  window.sawagiVersion = function (r) {
-    var v = r && r.results && r.results[0] && r.results[0].version;
-    if (!v) return;
-    var p = v.split('.').map(Number);
-    if (p[0] > 2 || (p[0] === 2 && p[1] >= 1)) html.classList.add('v21-live');
-  };
-  if (q.get('v') === '21') html.classList.add('v21-live');
-  var s = document.createElement('script');
-  s.src = 'https://itunes.apple.com/lookup?id=6806620276&country=sa&callback=sawagiVersion';
-  s.async = true;
-  document.head.appendChild(s);
 })();

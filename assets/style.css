@@ -81,7 +81,7 @@ summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 details p { margin: 0 0 14px; color: var(--slate); }
 
 /* article pages */
-.page { padding: 36px 0 60px; }
+.page { padding: 36px 16px 60px; }
 .page h1 { font-size: clamp(28px, 5.4vw, 40px); margin: 0 0 8px; font-weight: 800; }
 .page h2 { font-size: 24px; margin: 34px 0 8px; }
 .page h3 { font-size: 18px; margin: 20px 0 4px; }
@@ -149,3 +149,30 @@ html[dir="ltr"] .ticks li { padding: 7px 0 7px 30px; }
 .card.app { display: grid; grid-template-columns: 56px 1fr; gap: 16px; background: var(--tint); border-color: transparent; }
 .card.app img { border-radius: 14px; } .card.app h2 { margin: 0 0 4px; font-size: 20px; } .card.app .btn { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- two equal store buttons ---------- */
+.get { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.get .get-b, .hero2 .get .get-b { width: 100%; min-height: 66px; padding: 8px 12px; gap: 10px; background: #0B1B3F; color: #fff; text-align: start; line-height: 1.25; }
+.get .get-b:hover { background: #16306B; }
+.get .get-b svg { flex: none; }
+.get .get-b span { display: grid; }
+.get .get-b small { font-size: 12.5px; font-weight: 500; opacity: .9; }
+.get .get-b b { font-size: 18px; font-weight: 700; text-align: start; unicode-bidi: isolate; }
+html[dir="rtl"] .get .get-b b { text-align: right; }
+@media (max-width: 400px) { .get { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { .get .get-b, .hero2 .get .get-b { background: #F2F4F8; color: #0B1B3F; } .get .get-b:hover { background: #fff; } }
+h2.end { margin-top: 34px; text-align: center; }
+.card.pro { border: 2px solid var(--blue); }
+/* ---------- Android test page ---------- */
+.steps3 { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 14px; }
+.steps3 .card { padding: 20px; }
+.steps3 h2 { font-size: 20px; margin: 10px 0 4px; }
+.steps3 p { color: var(--slate); margin: 0 0 14px; }
+.steps3 .btn { width: 100%; min-height: 56px; }
+.where { font-size: 14px; text-align: center; margin: 8px 0 0 !important; }
+html[data-stage="soon"] .open { display: none !important; }
+html[data-stage="open"] .soon { display: none !important; }
+.lock { border: 2px dashed var(--line); border-radius: 16px; padding: 14px; text-align: center; font-weight: 700; color: var(--slate); }
+.andr h2 { font-size: 21px; }
+.andr .card ul { margin: 6px 0 0; padding-inline-start: 20px; }
+.andr .card li { margin-bottom: 6px; }
