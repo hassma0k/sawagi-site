@@ -176,3 +176,10 @@ html[data-stage="open"] .soon { display: none !important; }
 .andr h2 { font-size: 21px; }
 .andr .card ul { margin: 6px 0 0; padding-inline-start: 20px; }
 .andr .card li { margin-bottom: 6px; }
+/* calculator: end of contract or leave */
+.kind { border: 0; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kind legend { font-size: 15px; font-weight: 600; margin: 0 0 6px; padding: 0; }
+.calc .kind label { display: flex; align-items: center; gap: 8px; min-height: 54px; margin: 0; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 14px; font-size: 16px; cursor: pointer; }
+.calc .kind label:has(input:checked) { border-color: var(--blue); background: var(--tint); }
+.calc .kind label:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.calc .kind input:not([type=checkbox]) { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--blue); flex: none; }
