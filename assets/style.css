@@ -183,3 +183,6 @@ html[data-stage="open"] .soon { display: none !important; }
 .calc .kind label:has(input:checked) { border-color: var(--blue); background: var(--tint); }
 .calc .kind label:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
 .calc .kind input:not([type=checkbox]) { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--blue); flex: none; }
+/* dues.html: both store buttons above the calculator, always side by side */
+.get.get-top { grid-template-columns: 1fr 1fr; margin-bottom: 18px; }
+@media (max-width: 480px) { .get-top .get-b { padding: 8px 10px; gap: 8px; } .get-top .get-b svg { width: 24px; height: 24px; } .get-top .get-b small { font-size: 12px; } .get-top .get-b b { font-size: 16px; } }
