@@ -26,7 +26,7 @@
       apply(n);
     });
     // Keep the poster / channel name on every store button.
-    var c = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+    var c = (q.get('c') || q.get('from') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
     if (c) document.querySelectorAll('a.store').forEach(function (a) { a.href = 'go.html?c=' + c; });
   });
 })();
