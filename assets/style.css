@@ -118,10 +118,45 @@ html[dir="ltr"] body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI
 .under { margin: 12px 0 0; font-size: 15px; color: var(--slate); text-align: center; }
 .chat { background: #E9E2D8; border-radius: 24px; padding: 16px; color: #111B21; max-width: 460px; width: 100%; margin: 0 auto; }
 .chat .who { text-align: center; font-size: 13px; font-weight: 700; color: #6B6256; margin-bottom: 10px; }
-.chat .msg { background: #DCF8C6; border-radius: 16px; padding: 14px 16px; font-size: 17px; line-height: 1.9; text-align: right; }
-.chat .msg span { color: #0B62FE; font-weight: 600; }
-.chat .ping { background: #fff; border-radius: 16px; padding: 12px 16px; margin-top: 10px; font-weight: 700; color: #1B7A34; font-size: 16px; }
-@media (min-width: 860px) { .hero2 { padding: 64px 0; } .hero2 .wrap { grid-template-columns: 1.1fr 1fr; align-items: center; } .hero2 .btn { width: auto; padding: 0 34px; } .under { text-align: start; } }
+/* the live example (demo.js): all four messages share one cell, so the card is always as tall as the tallest */
+.chat { position: relative; -webkit-tap-highlight-color: transparent; }
+.chat button { font: inherit; cursor: pointer; }
+.chat button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.chips b { grid-column: 1 / -1; font-size: 15px; font-weight: 700; }
+.chip { min-height: 44px; padding: 0 2px; border: 0; border-radius: 14px; background: rgb(255 255 255 / .62); color: #3B352C; font-size: 15px !important; font-weight: 600 !important; transition: background-color .18s, color .18s; }
+.chip:hover { background: #fff; }
+.chip[aria-pressed="true"] { background: #0B1B3F; color: #fff; }
+.bubble { display: grid; background: #DCF8C6; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 1px rgb(17 27 33 / .12); }
+.chat .msg { grid-area: 1 / 1; font-size: 16px; line-height: 1.7; text-align: start; visibility: hidden; transition: visibility 0s .16s; }
+.chat .msg.on { visibility: visible; transition: none; }
+.chat .msg p { margin: 0; opacity: 0; transition: opacity .16s; }
+.chat .msg.on p { opacity: 1; transition: opacity .42s ease calc(.12s + var(--i) * .12s); }
+.chat .msg p:nth-child(3) { margin-top: 10px; font-weight: 700; }
+.chat .msg p:nth-child(5) { text-wrap: balance; }
+.chat .msg u { color: #0B62FE; font-weight: 600; text-decoration: none; unicode-bidi: isolate; }
+.here { margin-top: 12px; min-height: 48px; border: 0; border-radius: 14px; background: #1B7A34; color: #fff; font-size: 17px !important; font-weight: 700 !important; transition: background-color .18s, color .18s, transform .18s; }
+.here:active, .here.is-tap { transform: scale(.97); }
+.here.is-done { background: #BFE6A6; color: #14532A; }
+.slot { margin-top: 10px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px rgb(59 53 44 / .1); }
+.chat .ping { background: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 700; color: #1B7A34; font-size: 16px; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .3s, transform 0s .3s, visibility 0s .3s; }
+.chat .ping.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .48s cubic-bezier(.2,.8,.2,1), transform .48s cubic-bezier(.2,.8,.2,1); }
+.chat .foot { display: grid; grid-template-columns: 1fr 32px; gap: 14px; align-items: center; margin-top: 10px; min-height: 48px; }
+.chat .foot p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #4F473C; font-weight: 500; }
+.chat .ctl { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .75); color: #3B352C; }
+.chat .ctl::after { content: ''; position: absolute; inset: -6px; }
+.chat .ctl[hidden] { display: none; }
+.ctl path { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ctl[data-s="pause"] .i-pause, .ctl[data-s="play"] .i-play, .ctl[data-s="again"] .i-again { display: block; }
+.finger { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #0B62FE; background: rgb(11 98 254 / .18); box-shadow: 0 0 0 3px rgb(255 255 255 / .55); opacity: 0; pointer-events: none; transition: opacity .3s, translate .48s cubic-bezier(.4,0,.2,1), scale .18s; }
+.finger.is-on { opacity: 1; }
+.finger.is-tap { scale: .72; }
+.chip.is-hint { animation: chip-hint 1.2s ease-in-out 3; }
+@keyframes chip-hint { 50% { box-shadow: 0 0 0 4px rgb(11 98 254 / .3); } }
+.store.is-lit { animation: store-lit .6s ease-in-out; }
+@keyframes store-lit { 50% { box-shadow: 0 0 0 5px rgb(11 98 254 / .35); } }
+@media (prefers-reduced-motion: reduce) { .chat *, .store { transition: none !important; animation: none !important; } }
+@media (min-width: 860px) { .hero2 { padding: 64px 0; } .hero2 .wrap { grid-template-columns: 1.1fr 1fr; align-items: start; } .hero2 .btn { width: auto; padding: 0 34px; } .under { text-align: start; } }
 .ticks { list-style: none; margin: 6px 0 0; padding: 0; }
 .ticks li { padding: 7px 30px 7px 0; position: relative; }
 html[dir="ltr"] .ticks li { padding: 7px 0 7px 30px; }

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"سواقي","alternateName":"Sawagi","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","inLanguage":["ar","en"],"url":"https://hassma0k.github.io/sawagi-site/","installUrl":"https://apps.apple.com/sa/app/id6806620276","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}
 </script>
@@ -47,10 +47,28 @@
       </div>
       <p class="under" data-ar="تجهّز أول جدول في أقل من دقيقة، قبل أي تسجيل." data-en="Your first schedule takes under a minute, before any sign-up.">تجهّز أول جدول في أقل من دقيقة، قبل أي تسجيل.</p>
     </div>
-    <div class="chat" role="img" aria-label="مثال لرسالة الجدول بالأوردو ثم إشعار الوصول">
-      <div class="who" data-ar="مثال: كذا يشوفها السائق" data-en="Example: what the driver sees">مثال: كذا يشوفها السائق</div>
-      <div class="msg" dir="rtl" lang="ur">📅 سواریاں: اتوار<br>السلام علیکم رحیم 👋<br><br><bdi dir="ltr">6:45 AM</bdi> · نورہ اور فہد<br>سے: گھر ← تک: مدرسہ الرواد<br><span>📍 نقشہ</span> &nbsp; <span>✅ پہنچ گیا</span></div>
-      <div class="ping"><b>🔔</b> <span data-ar="وصلوا بسلامة ✅ نورة وفهد في المدرسة" data-en="Arrived safely ✅ Noura and Fahad are at school">وصلوا بسلامة ✅ نورة وفهد في المدرسة</span></div>
+    <div class="chat" id="demo" role="group" aria-labelledby="demo-who">
+      <div class="who" id="demo-who" data-ar="مثال: كذا يشوفها السائق" data-en="Example: what the driver sees">مثال: كذا يشوفها السائق</div>
+      <div class="chips" role="group" aria-labelledby="demo-pick">
+        <b id="demo-pick" data-ar="اختر لغة سائقك" data-en="Pick your driver's language">اختر لغة سائقك</b>
+        <button type="button" class="chip" data-l="ur" lang="ur" aria-pressed="true">اردو</button>
+        <button type="button" class="chip" data-l="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" class="chip" data-l="bn" lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="chip" data-l="en" lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="bubble">
+        <div class="msg on" data-l="ur" lang="ur" dir="rtl"><p style="--i:0">📅 سواریاں: اتوار</p><p style="--i:1">السلام علیکم <bdi data-ar="رحيم" data-en="Rahim">رحيم</bdi> 👋</p><p style="--i:2"><bdi dir="ltr">1) 6:45 AM</bdi></p><p style="--i:3">👤 <bdi data-ar="نورة وفهد" data-en="Noura and Fahad">نورة وفهد</bdi></p><p style="--i:4">سے: گھر ← تک: <bdi data-ar="مدرسة الرواد" data-en="Al Rowad School">مدرسة الرواد</bdi></p><p style="--i:5">🏁 <u>منزل</u></p><p style="--i:6">✅ <u>پہنچنے پر دبائیں</u></p></div>
+        <div class="msg" data-l="hi" lang="hi" dir="ltr"><p style="--i:0">📅 सवारी: रविवार</p><p style="--i:1">नमस्ते <bdi data-ar="رحيم" data-en="Rahim">رحيم</bdi> 👋</p><p style="--i:2"><bdi dir="ltr">1) 6:45 AM</bdi></p><p style="--i:3">👤 <bdi data-ar="نورة وفهد" data-en="Noura and Fahad">نورة وفهد</bdi></p><p style="--i:4">से: घर → तक: <bdi data-ar="مدرسة الرواد" data-en="Al Rowad School">مدرسة الرواد</bdi></p><p style="--i:5">🏁 <u>मंज़िल</u></p><p style="--i:6">✅ <u>पहुँचने पर दबाएँ</u></p></div>
+        <div class="msg" data-l="bn" lang="bn" dir="ltr"><p style="--i:0">📅 রাইড: রবিবার</p><p style="--i:1">হ্যালো <bdi data-ar="رحيم" data-en="Rahim">رحيم</bdi> 👋</p><p style="--i:2"><bdi dir="ltr">1) 6:45 AM</bdi></p><p style="--i:3">👤 <bdi data-ar="نورة وفهد" data-en="Noura and Fahad">نورة وفهد</bdi></p><p style="--i:4">থেকে: বাসা → পর্যন্ত: <bdi data-ar="مدرسة الرواد" data-en="Al Rowad School">مدرسة الرواد</bdi></p><p style="--i:5">🏁 <u>গন্তব্য</u></p><p style="--i:6">✅ <u>পৌঁছে চাপুন</u></p></div>
+        <div class="msg" data-l="en" lang="en" dir="ltr"><p style="--i:0">📅 Schedule: Sunday</p><p style="--i:1">Hello <bdi data-ar="رحيم" data-en="Rahim">رحيم</bdi> 👋</p><p style="--i:2"><bdi dir="ltr">1) 6:45 AM</bdi></p><p style="--i:3">👤 <bdi data-ar="نورة وفهد" data-en="Noura and Fahad">نورة وفهد</bdi></p><p style="--i:4">From: Home → To: <bdi data-ar="مدرسة الرواد" data-en="Al Rowad School">مدرسة الرواد</bdi></p><p style="--i:5">🏁 <u>Destination</u></p><p style="--i:6">✅ <u>On arrival tap</u></p></div>
+        <button type="button" class="here is-done" id="demo-here" lang="ur" dir="rtl" data-ur="پہنچ گیا ✓|ہو گیا ✓" data-hi="पहुँच गया ✓|हो गया ✓" data-bn="পৌঁছেছি ✓|হয়ে গেছে ✓" data-en="Arrived ✓|Done ✓">ہو گیا ✓</button>
+      </div>
+      <div class="slot"><div class="ping is-on" id="demo-ping"><b>🔔</b> <span data-ar="وصلوا بسلامة ✅ نورة وفهد في المدرسة" data-en="Arrived safely ✅ Noura and Fahad are at school">وصلوا بسلامة ✅ نورة وفهد في المدرسة</span></div></div>
+      <div class="foot">
+        <p id="demo-say" role="status" data-ar="السائق ضغط «وصلت»، ووصلك الإشعار. بدون تتبّع." data-en="The driver tapped “Arrived” and you got the alert. No tracking.">السائق ضغط «وصلت»، ووصلك الإشعار. بدون تتبّع.</p>
+        <button type="button" class="ctl" id="demo-ctl" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M9 7v10M15 7v10"/><path class="i-play" d="M9 6.5v11l8.5-5.5z"/><path class="i-again" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 4v3.6h-3.6"/></svg></button>
+      </div>
+      <i class="finger" aria-hidden="true"></i>
     </div>
   </div>
 </section>
@@ -126,6 +144,7 @@
   <nav aria-label="روابط"><a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</a><a href="support.html" data-ar="الدعم" data-en="Support">الدعم</a><a href="delete-account.html" data-ar="حذف الحساب" data-en="Delete account">حذف الحساب</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" data-ar="شروط Apple" data-en="Apple terms">شروط Apple</a><a href="https://play.google.com/about/play-terms/" rel="noopener" data-ar="شروط Google Play" data-en="Google Play terms">شروط Google Play</a></nav>
 </div></footer>
 <script src="assets/site.js?v=22"></script>
+<script src="assets/demo.js?v=1"></script>
 <script>document.addEventListener('lang',function(e){document.querySelectorAll('#shots21 img').forEach(function(i){i.src='assets/v21/'+e.detail+'-'+i.dataset.n+'.webp'})})</script>
 </body>
 </html>
