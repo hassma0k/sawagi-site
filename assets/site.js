@@ -15,7 +15,7 @@
   var saved = null;
   try { saved = localStorage.getItem('sawagi.lang'); } catch (e) {}
   // The poster's own link says which language it was printed in; then the visitor's last choice.
-  var lang = q.get('l') === 'en' ? 'en' : q.get('l') === 'ar' ? 'ar' : saved === 'en' ? 'en' : 'ar';
+  var lang = html.getAttribute('data-fixed') ? html.getAttribute('data-fixed') : q.get('l') === 'en' ? 'en' : q.get('l') === 'ar' ? 'ar' : saved === 'en' ? 'en' : 'ar';
   window.SAWAGI_LANG = function () { return html.lang; };
   document.addEventListener('DOMContentLoaded', function () {
     if (lang === 'en') apply('en');
